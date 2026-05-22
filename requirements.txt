@@ -1,0 +1,56 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# NLP + Big Data Chatbot — Python Requirements
+# ─────────────────────────────────────────────────────────────────────────────
+# Install via:
+#   python -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+#
+# PyTorch with CUDA 12.6 (RTX 5060) — already installed separately
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Big Data
+pyspark==3.5.0
+
+# NLP — loose pins for Python 3.14 compatibility
+spacy>=3.8.10
+transformers>=4.40.0
+datasets>=2.19.0
+tokenizers>=0.19.0
+evaluate>=0.4.1
+accelerate>=0.29.0
+scikit-learn>=1.4.0
+# h5py binary must be pre-installed before convokit (see README setup step 3)
+h5py>=3.13
+# NOTE: convokit is installed separately via: .venv\Scripts\pip install convokit --no-deps
+#       This avoids its hardcoded h5py==3.12.1 pin which has no Python 3.14 binary.
+
+# API
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic-settings>=2.0.0
+websockets>=12.0
+python-multipart>=0.0.9
+httpx>=0.27.0
+
+# Kafka
+kafka-python-ng>=2.2.2
+
+# MongoDB
+pymongo>=4.7.0
+motor>=3.4.0
+
+# MLflow
+mlflow>=2.13.0
+
+# Data & Visualization
+pandas>=2.2.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Utilities
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
