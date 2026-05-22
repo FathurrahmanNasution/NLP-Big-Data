@@ -80,6 +80,14 @@ pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
+### Downloads & Generated Data (Auto)
+
+The project downloads and generates large files locally. These are auto-created and gitignored.
+
+- **Cornell Movie Dialogs Corpus**: auto-downloaded on first run of `python pipeline/kafka_producer.py` and cached in `data/raw/movie-corpus/`.
+- **Processed data**: Spark ETL writes to `data/processed/`.
+- **Model artifacts**: training scripts write to `saved_models/` and MLflow creates `mlruns/` and `mlflow.db`.
+
 ### Step 5: Verify GPU
 
 ```powershell
